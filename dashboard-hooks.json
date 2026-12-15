@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "powershell": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File \"$env:USERPROFILE\\.copilot\\dashboard\\status.ps1\" prompt; exit 0",
+        "timeoutSec": 15
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "powershell": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File \"$env:USERPROFILE\\.copilot\\dashboard\\status.ps1\" tool; exit 0",
+        "timeoutSec": 15
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "powershell": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File \"$env:USERPROFILE\\.copilot\\dashboard\\status.ps1\" post; exit 0",
+        "timeoutSec": 15
+      }
+    ],
+    "notification": [
+      {
+        "type": "command",
+        "powershell": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File \"$env:USERPROFILE\\.copilot\\dashboard\\status.ps1\" notify; exit 0",
+        "timeoutSec": 15
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "powershell": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File \"$env:USERPROFILE\\.copilot\\dashboard\\status.ps1\" done; exit 0",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
